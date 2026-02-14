@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigBasket Clone - Full Layout</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Proxima+Nova:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+    .content{
+        padding-left: 150px;
+        gap: 20px;
+        
+    }
+    #content {
+      padding-top: 20px;
+    }
+.container{
+                padding-left: 150px;
+                padding-top: 20px;
+            }
+
+  </style>
+</head>
+<body>
+
+    <div class="page-overlay" id="pageOverlay"></div>
+
+    <div class="top-system-bar"></div>
+    <div class="top-green-line"></div>
+
+    <header class="header">
+        <div class="header-container">
+            
+            <div class="header-main">
+                <div class="logo-col">
+                    <a href="#" class="logo-main">
+                        <img class="custom-logo-img" src="data:image/png;base64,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" alt="Site Logo">
+                    </a>
+                </div>
+
+                <div class="search-col">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Search for Products...">
+                </div>
+
+                <div class="right-actions">
+                    <div class="delivery-box">
+                        <div class="delivery-time"><i class="fa-solid fa-bolt"></i> Delivery in 10 mins</div>
+                        <div class="delivery-location">Select Location</div>
+                    </div>
+                    <button class="login-btn">Login/ Sign<br>Up</button>
+                    <div class="cart-box">
+                        <div class="cart-circle"><i class="fa-solid fa-basket-shopping"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-nav">
+                
+                <div class="category-dropdown-wrapper">
+                    <button class="category-btn" id="categoryBtn">
+                        Shop by Category 
+                        <i class="fa-solid fa-caret-down" id="caretIcon"></i>
+                    </button>
+
+                    <div class="mega-menu" id="megaMenu">
+                        <ul class="menu-col level-1">
+                            <li class="active">Electronics</li>
+                            <li>Fashion</li>
+                            <li>Food Court</li>
+                            <li>Pharma-L1</li>
+                            <li>Pharmacy & Wellness</li>
+                            <li>Fruits & Vegetables</li>
+                            <li>Foodgrains, Oil & Masala</li>
+                            <li>Bakery, Cakes & Dairy</li>
+                            <li>Beverages</li>
+                            <li>Snacks & Branded Foods</li>
+                        </ul>
+
+                        <ul class="menu-col level-2">
+                            <li class="active">Audio devices</li>
+                            <li>Cameras & Accessories</li>
+                            <li>Electrical Accessories</li>
+                            <li>Home Appliances</li>
+                            <li>Kitchen Appliances</li>
+                            <li>Personal Care & Grooming</li>
+                            <li>Phone & Laptop Accessory</li>
+                            <li>Phone, Laptop & Tablets</li>
+                            <li>Smart Wearables</li>
+                            <li>TVs & Monitors</li>
+                        </ul>
+
+                        <ul class="menu-col level-3">
+                            <li>Earbuds</li>
+                            <li>Headphones</li>
+                            <li>Neckbands</li>
+                            <li>Speakers & Soundbars</li>
+                            <li class="active">Wired Earphones</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="nav-links">
+                    <a href="#">Exotic Fruits & V...</a>
+                    <a href="#">Tea</a>
+                    <a href="#">Ghee</a>
+                    <a href="#">Nandini</a>
+                    <a href="#">Fresh Vegetables</a>
+                    <i class="fa-solid fa-angles-right more-arrows"></i>
+                </div>
+
+                <div class="smart-basket">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <div class="smart-basket-text">
+                        <span>Smart</span><span>basket</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <section class="promo-section">
+        <div class="promo-container">
+            
+            <a href="#" class="promo-card bg-light-gray">
+                EGGS, MEAT<br>AND FISH
+            </a>
+
+            <a href="#" class="promo-card bg-neupass">
+                <span class="neupass-n-icon">N</span>
+                <span class="neu-text">NEU</span><span class="pass-text">PASS</span>
+            </a>
+
+            <a href="#" class="promo-card bg-olive">
+                AYURVEDA
+            </a>
+
+            <a href="#" class="promo-card bg-light-gray">
+                BUY MORE<br>SAVE MORE
+            </a>
+
+            <a href="#" class="promo-card bg-light-gray">
+                DEALS<br>OF THE WEEK
+            </a>
+
+            <a href="#" class="promo-card bg-light-gray">
+                COMBO STORE
+            </a>
+
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const categoryBtn = document.getElementById('categoryBtn');
+            const megaMenu = document.getElementById('megaMenu');
+            const pageOverlay = document.getElementById('pageOverlay');
+            const caretIcon = document.getElementById('caretIcon');
+
+            function toggleMenu() {
+                megaMenu.classList.toggle('show');
+                pageOverlay.classList.toggle('show');
+                categoryBtn.classList.toggle('active');
+
+                if (megaMenu.classList.contains('show')) {
+                    caretIcon.classList.remove('fa-caret-down');
+                    caretIcon.classList.add('fa-caret-up');
+                } else {
+                    caretIcon.classList.remove('fa-caret-up');
+                    caretIcon.classList.add('fa-caret-down');
+                }
+            }
+
+            categoryBtn.addEventListener('click', toggleMenu);
+            pageOverlay.addEventListener('click', toggleMenu);
+        });
+    </script>
+<!--my smart busket-->
+    <section class="basket-section">
+
+    <div class="basket-header">
+      <h2>My Smart Basket</h2>
+      <a href="#">View All</a>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- Product Card -->
+      <div class="card">
+        <div class="discount">24% OFF</div>
+        <img src="https://www.bbassets.com/media/uploads/p/m/10000025_32-fresho-banana-robusta.jpg?tr=w-154,q-80" alt="Banana">
+
+        <div class="delivery">⏱ 10 MINS</div>
+
+        <p class="brand">fresho!</p>
+        <h3>Banana - Robusta</h3>
+
+        <select>
+          <option>1 kg - (Approx. 6 - 8 pcs)</option>
+        </select>
+
+        <div class="price">
+          <span class="current">₹60.04</span>
+          <span class="old">₹79</span>
+        </div>
+
+        <button class="add-btn">Add</button>
+      </div>
+
+      <!-- Duplicate for more products -->
+      <div class="card">
+        <div class="discount">50% OFF</div>
+        <img src="https://www.bbassets.com/media/uploads/p/m/10000067_27-fresho-capsicum-green.jpg?tr=w-154,q-80" alt="Capsicum">
+
+        <div class="delivery">⏱ 10 MINS</div>
+
+        <p class="brand">fresho!</p>
+        <h3>Capsicum - Green</h3>
+
+        <select>
+          <option>1 kg</option>
+        </select>
+
+        <div class="price">
+          <span class="current">₹75</span>
+          <span class="old">₹149</span>
+        </div>
+
+        <button class="add-btn">Add</button>
+      </div>
+
+
+      <div class="card">
+        <div class="discount">34% OFF</div>
+        <img src="https://www.bbassets.com/media/uploads/p/m/10000330_17-fresho-garlic.jpg?tr=w-154,q-80" alt="Capsicum">
+
+        <div class="delivery">⏱ 10 MINS</div>
+
+        <p class="brand">fresho!</p>
+        <h3>Garlic</h3>
+
+        <select>
+          <option>1 kg</option>
+        </select>
+
+        <div class="price">
+          <span class="current">₹240</span>
+          <span class="old">₹361</span>
+        </div>
+
+        <button class="add-btn">Add</button>
+      </div>
+
+
+
+      <div class="card">
+        <div class="discount">24% OFF</div>
+        <img src="https://www.bbassets.com/media/uploads/p/m/10000338_16-fresho-ginger.jpg?tr=w-154,q-80" alt="Ginger">
+
+        <div class="delivery">⏱ 10 MINS</div>
+
+        <p class="brand">fresho!</p>
+        <h3>ginger</h3>
+
+        <select>
+          <option>1 kg</option>
+        </select>
+
+        <div class="price">
+          <span class="current">₹134.52</span>
+          <span class="old">₹177</span>
+        </div>
+
+        <button class="add-btn">Add</button>
+      </div>
+
+
+
+    </div>
+
+
+
+    <div class="product-grid" id="divy">
+
+      <!-- Product Card -->
+      <div class="card">
+        <div class="discount">57% OFF</div>
+        <img src="https://www.bbassets.com/media/uploads/p/m/40085598_7-bigbasket-baby-wipes-cherry-blossom-no-paraben-double-moisturizing.jpg?tr=w-154,q-80" alt="Banana">
+
+        <div class="delivery">⏱ 10 MINS</div>
+
+        <p class="brand">fresho!</p>
+        <h3>Cherry Blossom</h3>
+
+        <select>
+          <option>80 Pulls</option>
+        </select>
+
+        <div class="price">
+          <span class="current">₹85</span>
+          <span class="old">₹199</span>
+        </div>
+
+        <button class="add-btn">Add</button>
+      </div>
+
+      <!-- Duplicate for more products -->
+      <div class="card">
+        <div class="discount">58% OFF</div>
+        <img src="https://www.bbassets.com/media/uploads/p/m/40091566_10-littles-soft-cleansing-baby-wipes-with-aloe-vera-jojoba-oil-vitamin-e.jpg?tr=w-154,q-80" alt="Capsicum">
+
+        <div class="delivery">⏱ 10 MINS</div>
+
+        <p class="brand">fresho!</p>
+        <h3>Soft Cleansing Extra Thick &</h3>
+
+        <select>
+          <option>80 pcs</option>
+        </select>
+
+        <div class="price">
+          <span class="current">₹79</span>
+          <span class="old">₹190</span>
+        </div>
+
+        <button class="add-btn">Add</button>
+      </div>
+
+
+      <div class="card">
+        <div class="discount">57% OFF</div>
+        <img src="https://www.bbassets.com/media/uploads/p/m/40085597_10-bigbasket-baby-wipes-fresh-no-paraben-double-moisturizing.jpg?tr=w-154,q-80" alt="cgdh">
+        <div class="delivery">⏱ 10 MINS</div>
+
+        <p class="brand">fresho!</p>
+        <h3>Fresh Baby Wipes</h3>
+
+        <select>
+          <option>80 Pulls</option>
+        </select>
+
+        <div class="price">
+          <span class="current">₹85</span>
+          <span class="old">₹199</span>
+        </div>
+
+        <button class="add-btn">Add</button>
+      </div>
+
+
+
+      <div class="card">
+        <div class="discount">57% OFF</div>
+        <img src="https://www.bbassets.com/media/uploads/p/m/40085596_7-bigbasket-baby-wipes-sea-breeze-no-paraben-double-moisturizing.jpg?tr=w-154,q-80" alt="Ginger">
+
+        <div class="delivery">⏱ 10 MINS</div>
+
+        <p class="brand">fresho!</p>
+        <h3>Sea Breeze Baby Wipes</h3>
+
+        <select>
+          <option>80 Pulls</option>
+        </select>
+
+        <div class="price">
+          <span class="current">₹85</span>
+          <span class="old">₹199</span>
+        </div>
+
+        <button class="add-btn">Add</button>
+      </div>
+
+
+
+    </div>
+
+
+  </section>
+
+  <!--top offers-->
+
+  <div id="content" class="content">
+            <h2>Top Offers</h2>
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/2b94a9cf-895f-460d-849a-1eee860c974c/hp_dow-topoffersStorefront_m_480_250723_01.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/2b94a9cf-895f-460d-849a-1eee860c974c/hp_big-packs-topoffersStorefront_m_480_250723_02.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/2b94a9cf-895f-460d-849a-1eee860c974c/hp_combos-topoffersStorefront_m_480_250723_03.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/2b94a9cf-895f-460d-849a-1eee860c974c/hp_30-corner-topoffersStorefront_m_480_250723_04.jpg?tr=w-480,q-80" width="300px" >
+            <h2>Fruits and Vegetables</h2>
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/41a0810e-1fc3-46e4-9d2c-7d9e79e0aa29/hp_f&v_m_fresh-vegetables_480_250923.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/41a0810e-1fc3-46e4-9d2c-7d9e79e0aa29/hp_f&v_m_fresh-fruits_480_250923.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/41a0810e-1fc3-46e4-9d2c-7d9e79e0aa29/hp_f&v_m_cuts-&-exotics_480_250923.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/41a0810e-1fc3-46e4-9d2c-7d9e79e0aa29/hp_f&v_m_herbs-&-seasoning_480_250923.jpg?tr=w-480,q-80" width="300px">
+            </div>
+
+            <!--your daily staples-->
+            <section class="category-section">
+
+    <h2 class="section-title">Your Daily Staples</h2>
+
+    <div class="category-wrapper">
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/0bb0a6da-8713-48fc-a40d-93cd63ca2025/hp_atta-flour-staplesStorefront_m_480_250323_01.jpg?tr=w-480,q-80" alt="Makeup">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/0bb0a6da-8713-48fc-a40d-93cd63ca2025/hp_rice-staplesStorefront_m_480_250323_02.jpg?tr=w-480,q-80" alt="Moisturisers">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/0bb0a6da-8713-48fc-a40d-93cd63ca2025/hp_dals-pulses-staplesStorefront_m_480_250323_03.jpg?tr=w-480,q-80" alt="Perfume">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/0bb0a6da-8713-48fc-a40d-93cd63ca2025/hp_cooking-oils-staplesStorefront_m_480_250323_04.jpg?tr=w-480,q-80" alt="Shaving">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/0bb0a6da-8713-48fc-a40d-93cd63ca2025/hp_dry-fruits-staplesStorefront_m_480_250323_05.jpg?tr=w-480,q-80" alt="Skincare">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/0bb0a6da-8713-48fc-a40d-93cd63ca2025/hp_salt-staplesStorefront_m_480_250323_06.jpg?tr=w-480,q-80" alt="Big Pack">
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="category-section" id="op">
+
+    <h2 class="section-title">Beverages</h2>
+
+    <div class="category-wrapper">
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/e4a9856b-dc3f-4927-a5a1-8edfe8d7dc38/hp_bev_m_health-drinks-&-supplements_480_250923.jpg?tr=w-480,q-80" alt="Makeup">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/e4a9856b-dc3f-4927-a5a1-8edfe8d7dc38/hp_bev_m_tea-&-coffee_480_250923.jpg?tr=w-480,q-80" al>
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/e4a9856b-dc3f-4927-a5a1-8edfe8d7dc38/hp_bev_m_flavoured-&-soya-milk_480_250923.jpg?tr=w-480,q-80" alt="Moisturisers">
+        </div>
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/e4a9856b-dc3f-4927-a5a1-8edfe8d7dc38/hp_bev_m_juices_480_250923.jpg?tr=w-480,q-80" alt="Shaving">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/e4a9856b-dc3f-4927-a5a1-8edfe8d7dc38/hp_bev_m_energy-drinks_480_250923.jpg?tr=w-480,q-80" alt="Skincare">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/e4a9856b-dc3f-4927-a5a1-8edfe8d7dc38/hp_bev_m_soft-drinks-&-more_480_250923.jpg?tr=w-480,q-80" alt="Big Pack">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!--Snacks Store-->
+
+  <div class="container">
+            <h2>Snacks Store</h2>
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/09ece9f7-7ac9-4d1e-afbb-f8ac572add38/hp_sbf_m_biscuits-&-namkeens_480_250923.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/09ece9f7-7ac9-4d1e-afbb-f8ac572add38/hp_sbf_m_breakfast-cereals_480_250923.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/09ece9f7-7ac9-4d1e-afbb-f8ac572add38/hp_sbf_m_pasta-sauces-&-more_480_270723.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/09ece9f7-7ac9-4d1e-afbb-f8ac572add38/hp_sbf_m_sweet-cravings_480_250923.jpg?tr=w-480,q-80" width="300px">
+            <h2>Cleaning & Household</h2>
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/fefafda6-5ef7-4ed2-8fee-2574720666d7/hp_c&h_m_cleaners_480_250723.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/fefafda6-5ef7-4ed2-8fee-2574720666d7/hp_c&h_m_detergents-&-fabric-care_480_250723.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/fefafda6-5ef7-4ed2-8fee-2574720666d7/hp_c&h_m_paper-disposables-&-garbage-bags_480_250723.jpg?tr=w-480,q-80" width="300px">
+            <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/fefafda6-5ef7-4ed2-8fee-2574720666d7/hp_c&h_m_freshner_480_250723.jpg?tr=w-480,q-80" width="300px">
+        </div>
+
+        <!--Beauty and Hyegine-->
+
+         <section class="category-section">
+
+    <h2 class="section-title">Beauty and Hygiene</h2>
+
+    <div class="category-wrapper">
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/50aa5fc7-cfa4-4919-b3ba-064fd9aa9441/hp_b&h_m_-makeup_480_250923.jpg?tr=w-480,q-80" alt="Makeup">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/50aa5fc7-cfa4-4919-b3ba-064fd9aa9441/hp_b&h_m_moisturiser_480_250923.jpg?tr=w-480,q-80" alt="Moisturisers">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/50aa5fc7-cfa4-4919-b3ba-064fd9aa9441/hp_b&h_m_perfumes_480_250923.jpg?tr=w-480,q-80" alt="Perfume">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/50aa5fc7-cfa4-4919-b3ba-064fd9aa9441/hp_b&h_m_mens-shaving_480_250923.jpg?tr=w-480,q-80" alt="Shaving">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/50aa5fc7-cfa4-4919-b3ba-064fd9aa9441/hp_b&h_m_minimum-30-off_480_250923.jpg?tr=w-480,q-80" alt="Skincare">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/50aa5fc7-cfa4-4919-b3ba-064fd9aa9441/hp_b&h_m_big-pack-bigger-saving%20bf_480_250923.jpg?tr=w-480,q-80" alt="Big Pack">
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="category-section" id="op">
+
+    
+
+    <div class="category-wrapper">
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/1efc132e-4754-4359-a9a3-a9c3ec267d28/hp_GMunder-99_m_250723_01.jpg?tr=w-480,q-80" alt="Makeup">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/1efc132e-4754-4359-a9a3-a9c3ec267d28/hp_GM100-199_m_250723_02.jpg?tr=w-480,q-80" alt="Moisturisers">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/1efc132e-4754-4359-a9a3-a9c3ec267d28/hp_GMStorefront-pressure-cooker_m_250723_03.jpg?tr=w-480,q-80" alt="Perfume">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/1efc132e-4754-4359-a9a3-a9c3ec267d28/hp_GMStorefront-stationery-store_m_250723_04.jpg?tr=w-480,q-80" alt="Shaving">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/1efc132e-4754-4359-a9a3-a9c3ec267d28/hp_GM-storage-container_m_250723_05.jpg?tr=w-480,q-80" alt="Skincare">
+      </div>
+
+      <div class="category-card">
+        <img src="https://www.bigbasket.com/media/customPage/b01eee88-e6bc-410e-993c-dedd012cf04b/91e53046-98e0-4c5b-ae53-7d073e5210e1/1efc132e-4754-4359-a9a3-a9c3ec267d28/hp_GM-cleaning-needs_m_250723_06.jpg?tr=w-480,q-80" alt="Big Pack">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!--bottom image-->
+   <div id="container1" class="container1">
+
+        <!-- HERO SECTION -->
+        <div class="hero">
+
+            <div class="arrow left">&#10094;</div>
+            <div class="arrow right">&#10095;</div>
+
+            <div class="hero-content">
+
+                <div class="left-content">
+                    <h1>Tea Time<br>Bakes</h1>
+                    <p class="subtext">Bakery, Cakes & more.</p>
+
+                    <h2>UP TO <span>50%</span> OFF</h2>
+
+                    <button class="shop-btn">
+                        SHOP NOW
+                        <span class="play">&#9654;</span>
+                    </button>
+                </div>
+
+                <div class="right-content">
+                    <img src="Screenshot 2026-02-14 150542.png" alt="Product">
+                </div>
+
+            </div>
+
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span class="active"></span>
+                <span></span>
+            </div>
+
+        </div>
+
+
+        <!-- DESCRIPTION SECTION -->
+        <div class="description">
+            <h3>bigbasket – online grocery store</h3>
+
+            <p>
+                Did you ever imagine that the freshest of fruits and vegetables, top-quality pulses and food grains, dairy products, and hundreds of branded items could be handpicked and delivered to your home, all at the click of a button? In today's fast-paced world, bigbasket.com, India's pioneering online grocery store, continues to bring a staggering array of over 40,000 products from more than 1,000 brands to the doorsteps of over 10 million satisfied customers. From essential household cleaning products to the latest beauty and makeup trends, bigbasket remains your one-stop shop for daily needs.<br><br>
+
+
+In these times, we've eliminated the stress associated with shopping for daily essentials. You can now effortlessly order all your household products and groceries online. Plus, the added convenience of finding all your requirements at a single source, coupled with substantial savings, demonstrates that bigbasket, India's largest online supermarket, has transformed the way we shop for groceries. Online grocery shopping has become second nature. And when it comes to freshness, whether it's fruits and vegetables or dairy and meat, we've got you covered! Easily obtain fresh eggs, meat, fish, and more with just a few clicks.<br><br>
+
+
+We now serve 300+ cities and towns across India and ensure swift delivery times, guaranteeing that all your groceries, snacks and branded foods reach you on time.<br><br>
+
+
+Slotted Delivery: Choose the most convenient delivery slot to receive your groceries, ranging from early morning delivery for early birds to late-night delivery for those on the night shift. bigbasket caters to every schedule.<br><br>
+
+
+Instant delivery from bbnow: In response to the ever-increasing demand for convenience, bbnow by bigbasket offers lightning-fast grocery delivery, ensuring that your essentials are at your doorstep within 15-30 minutes. Our quick delivery service has revolutionized the way you shop for groceries. Choose from 5000+ grocery essentials. bbnow is available only in select cities.<br><br>
+
+
+Whether it's a last-minute dinner party or you simply need something urgently, we've got you covered. This service exemplifies our commitment to providing you with not just the widest range of products but also the fastest and most efficient shopping experience, making bigbasket.com the go-to destination for all your immediate grocery needs.<br><br>
+            </p>
+        </div>
+
+    </div>
+
+<!--Footer Section-->
+    <footer class="footer-dark">
+        <div class="footer-container">
+            
+            <div class="footer-row">
+                <div class="footer-col">
+                    <h4>Bigbasket</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">In News</a></li>
+                        <li><a href="#" class="link-underlined">Green bigbasket</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Affiliate</a></li>
+                        <li><a href="#">Terms and Conditions</a></li>
+                        <li><a href="#">bb Daily</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">bb Wallet FAQs</a></li>
+                        <li><a href="#">bb Wallet T&Cs</a></li>
+                        <li><a href="#">Vendor Connect</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-branding">
+                    
+                    <div class="footer-logo">
+                        <div class="logo-top">
+                            <span class="bb-box">bb</span>
+                            <span class="bb-text">bigbasket</span>
+                        </div>
+                        <div class="tata-text">A <strong>TATA</strong> Enterprise</div>
+                    </div>
+
+                    <div class="app-badges">
+                        <a href="#" class="app-btn">
+                            <i class="fa-brands fa-google-play"></i>
+                            <div class="app-btn-text">
+                                <span class="app-small-text">GET IT ON</span>
+                                <span class="app-large-text">Google Play</span>
+                            </div>
+                        </a>
+                        <a href="#" class="app-btn">
+                            <i class="fa-brands fa-apple"></i>
+                            <div class="app-btn-text">
+                                <span class="app-small-text">Download on the</span>
+                                <span class="app-large-text">App Store</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="footer-dashed-line"></div>
+
+        </div>
+    </footer>
+
+</body>
+</html>
